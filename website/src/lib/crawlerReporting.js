@@ -21,7 +21,7 @@ export function reportCrawler(
     return;
   const ua = request.headers.get("user-agent") || "";
   if (
-    !/(bot|crawler|spider|slurp|facebookexternalhit|WhatsApp|Google-InspectionTool)/i.test(
+    !/(bot|crawler|spider|slurp|facebookexternalhit|WhatsApp|Google-InspectionTool|ChatGPT-User|Claude-User|Perplexity-User)/i.test(
       ua,
     )
   )

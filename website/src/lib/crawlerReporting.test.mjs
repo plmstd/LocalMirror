@@ -96,3 +96,17 @@ test("collector failures settle without rejecting or logging request secrets", a
     console.warn = previous;
   }
 });
+
+test("reports known on-demand AI agents without requiring bot in the user agent", async () => {
+  for (const ua of [
+    "ChatGPT-User/1.0",
+    "Claude-User/1.0",
+    "Perplexity-User/1.0",
+  ]) {
+    const { calls, tasks } = fixture(undefined, { "user-agent": ua });
+    assert.equal(tasks.length, 1, ua);
+    await Promise.all(tasks);
+    assert.equal(calls.length, 1, ua);
+    assert.equal(JSON.parse(calls[0][1].body).user_agent, ua);
+  }
+});
